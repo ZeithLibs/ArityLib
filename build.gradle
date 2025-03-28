@@ -26,17 +26,8 @@ repositories {
     }
 }
 
-task shadedJar(type: Jar) {
-    manifest.from jar.manifest
-    classifier = 'shaded'
-    from {
-        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
-    } {
-        exclude "META-INF/*.SF"
-        exclude "META-INF/*.DSA"
-        exclude "META-INF/*.RSA"
-    }
-    with jar
+dependencies {
+    compileOnly 'org.jetbrains:annotations:20.1.0'
 }
 
 task srcJar(type: Jar, dependsOn: classes) {
@@ -50,7 +41,6 @@ task javadocJar(type: Jar, dependsOn: classes) {
 }
 
 artifacts {
-    archives shadedJar
     archives srcJar
     archives javadocJar
 }
@@ -66,9 +56,6 @@ publishing {
             pom {
                 name = 'TupleLib'
                 description = 'Simple library that adds a bunch of tuples to work with.'
-                /*dependencies {
-                    implementation 'org.json:json:' + config.json
-                }*/
             }
 
             artifact srcJar
@@ -80,8 +67,4 @@ publishing {
             url "file:///SERVER//Maven"
         }
     }
-}
-
-dependencies {
-    implementation 'org.jetbrains:annotations:20.1.0'
 }

@@ -1,5 +1,6 @@
 import org.zeith.libs.tuples.Tuples;
 import org.zeith.libs.tuples.gen.ITTypeGen;
+import org.zeith.libs.tuples.gen.impl.*;
 
 import java.io.*;
 import java.nio.file.*;
@@ -19,9 +20,9 @@ public class Generator
 		}
 		
 		final ITTypeGen[] gens = {
-//				new TFunctionGenerator(),
-//				new TConsumerGenerator(),
-//				new TPredicateGenerator()
+				new TFunctionGenerator(),
+				new TConsumerGenerator(),
+				new TPredicateGenerator()
 		};
 		
 		for(ITTypeGen gen : gens)
