@@ -1,11 +1,11 @@
-import org.zeith.libs.tuples.Tuples;
-import org.zeith.libs.tuples.gen.ITTypeGen;
-import org.zeith.libs.tuples.gen.impl.*;
+import dev.zeith.arity.Tuples;
+import dev.zeith.arity.gen.ITTypeGen;
+import dev.zeith.arity.gen.impl.*;
 
 import java.io.*;
 import java.nio.file.*;
 
-import static org.zeith.libs.tuples.gen.TupleLibGenHelper.KEYS;
+import static dev.zeith.arity.gen.TupleLibGenHelper.KEYS;
 
 public class Generator
 {
@@ -22,7 +22,8 @@ public class Generator
 		final ITTypeGen[] gens = {
 				new TFunctionGenerator(),
 				new TConsumerGenerator(),
-				new TPredicateGenerator()
+				new TPredicateGenerator(),
+				new TDerivedPropertyGenerator()
 		};
 		
 		for(ITTypeGen gen : gens)
@@ -39,9 +40,27 @@ public class Generator
 				String[] args = gen.subArgs(0, i, KEYS);
 				var name = gen.genClassname(args);
 				var cls = gen.genClass(rootPackage, pkg, name, args);
+				if(cls == null || cls.isBlank()) continue;
 				try
 				{
 					Files.writeString(subDir.toPath().resolve(name + ".java"), cls);
+				} catch(IOException e)
+				{
+					e.printStackTrace();
+					return;
+				}
+			}
+			
+			String utilCN = gen.genUtilityClassName();
+			genUtil:
+			if(utilCN != null)
+			{
+				String utilCls = gen.genUtilityClass(rootPackage, rootPackage, utilCN, KEYS.clone());
+				if(utilCls == null) break genUtil;
+				
+				try
+				{
+					Files.writeString(dir.toPath().resolve(utilCN + ".java"), utilCls);
 				} catch(IOException e)
 				{
 					e.printStackTrace();

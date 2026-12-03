@@ -1,22 +1,42 @@
 plugins {
     id 'java'
-    id 'maven-publish'
+    id "com.vanniktech.maven.publish" version "0.37.0"
 }
 
-ext.configFile = file("build.txt")
-configFile.withReader {
-    def prop = new Properties()
-    prop.load(it)
-    project.ext.config = new ConfigSlurper().parse(prop)
-    project.ext.hasConfig = { String key ->
-        return config.isSet(key);
+group = 'org.zeith.arity'
+description = ""
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'com.vanniktech.maven.publish'
+
+    group = rootProject.group
+    version = rootProject.version
+
+    java {
+        withSourcesJar()
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(javaVersion)
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        compileOnly "org.projectlombok:lombok:$lombok"
+        annotationProcessor "org.projectlombok:lombok:$lombok"
+        implementation("org.jetbrains:annotations:$jbAnnotation")
     }
 }
 
-group 'org.zeith'
-version config.version
-
-targetCompatibility = sourceCompatibility = JavaVersion.VERSION_17
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
+    }
+}
 
 repositories {
     mavenCentral()
@@ -27,44 +47,41 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'org.jetbrains:annotations:20.1.0'
+    compileOnly "org.projectlombok:lombok:$lombok"
+    annotationProcessor "org.projectlombok:lombok:$lombok"
+    compileOnly "org.jetbrains:annotations:$jbAnnotation"
 }
 
-task srcJar(type: Jar, dependsOn: classes) {
-    from sourceSets.main.allSource
-    classifier = 'sources'
-}
+mavenPublishing {
+    publishToMavenCentral()
 
-task javadocJar(type: Jar, dependsOn: classes) {
-    from javadoc
-    classifier = 'javadoc'
-}
+    signAllPublications()
 
-artifacts {
-    archives srcJar
-    archives javadocJar
-}
+    coordinates(group, 'LzVM', version)
 
-publishing {
-    publications {
-        maven(MavenPublication) {
-            groupId = 'org.zeith.libs'
-            artifactId = 'TupleLib'
-            version = config.version
-            from components.java
+    pom {
+        name = 'LzVM'
+        description = 'Bare-bone runtime for LzVM expressions.'
+        url = 'https://github.com/ZeithLibs/LzVM'
 
-            pom {
-                name = 'TupleLib'
-                description = 'Simple library that adds a bunch of tuples to work with.'
+        licenses {
+            license {
+                name = 'Zeith Standard Free License'
+                url = 'https://zeith.dev/license/zsfl'
             }
-
-            artifact srcJar
-            artifact javadocJar
         }
-    }
-    repositories {
-        maven {
-            url "file:///SERVER//Maven"
+
+        scm {
+            connection = 'scm:git:git://github.com/ZeithLibs/LzVM.git'
+            developerConnection = 'scm:git:ssh://git@github.com/ZeithLibs/LzVM.git'
+            url = 'https://github.com/ZeithLibs/LzVM'
+        }
+
+        developers {
+            developer {
+                id = 'zeith'
+                name = 'Zeith'
+            }
         }
     }
 }
