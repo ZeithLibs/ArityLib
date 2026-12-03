@@ -42,6 +42,7 @@ public class TDerivedPropertyGenerator
 				import %s.%s.*;
 				
 				import java.util.*;
+				import java.util.function.Consumer;
 				
 				public class %s
 				{""".formatted(
@@ -84,7 +85,23 @@ public class TDerivedPropertyGenerator
 									() -> computer.apply(%s)
 							);
 						}
+					
+						public static <%s, TYPE> DerivedProperty<TYPE> of(%s, %s computer, Consumer<TYPE> destructor)
+						{
+							return new DerivedProperty<>(
+									List.of(%s),
+									() -> computer.apply(%s),
+									destructor
+							);
+						}
 					""".formatted(
+					upper,
+					properties,
+					function,
+					parentList,
+					values,
+					
+					
 					upper,
 					properties,
 					function,

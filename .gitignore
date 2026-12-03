@@ -4,6 +4,8 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+src/test/java/dev/zeith/arity/
+
 ### IntelliJ IDEA ###
 .idea/
 *.iws

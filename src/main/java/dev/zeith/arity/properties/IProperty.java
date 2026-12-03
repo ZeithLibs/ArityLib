@@ -7,7 +7,9 @@ import java.util.List;
 import java.util.function.*;
 
 /**
- * Ab abstract implementation
+ * An abstract implementation of a property that can provide values.
+ * <p>
+ * Its mutability is unknown and properties should derive from one another to recompute values properly.
  */
 public interface IProperty<T>
 		extends Supplier<T>
