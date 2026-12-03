@@ -1,8 +1,8 @@
 package dev.zeith.arity.functions;
 
-import java.util.function.*;
-
 import dev.zeith.arity.consumers.Consumer20;
+
+import java.util.function.Function;
 
 @FunctionalInterface
 public interface Function20<A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, RES>

@@ -4,8 +4,7 @@ import dev.zeith.arity.Tuples;
 import dev.zeith.arity.consumers.Consumer1;
 import dev.zeith.arity.functions.Function1;
 
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.stream.*;
 
 public class Tuple1<A>
 		implements ITuple

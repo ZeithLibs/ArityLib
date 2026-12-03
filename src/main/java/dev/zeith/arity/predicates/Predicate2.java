@@ -1,8 +1,8 @@
 package dev.zeith.arity.predicates;
 
 
-import java.util.function.BiPredicate;
 import java.util.Objects;
+import java.util.function.BiPredicate;
 
 @FunctionalInterface
 public interface Predicate2<A, B>

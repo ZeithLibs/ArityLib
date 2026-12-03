@@ -2,8 +2,6 @@ package dev.zeith.arity;
 
 import dev.zeith.arity.functions.*;
 import dev.zeith.arity.properties.*;
-import dev.zeith.libs.arity.functions.*;
-import dev.zeith.libs.arity.properties.*;
 
 import java.util.List;
 

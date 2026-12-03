@@ -1,8 +1,8 @@
 package dev.zeith.arity.consumers;
 
 
-import java.util.function.Consumer;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 @FunctionalInterface
 public interface Consumer1<A>

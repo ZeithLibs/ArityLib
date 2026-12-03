@@ -3,8 +3,6 @@ package dev.zeith.arity.tuples;
 import dev.zeith.arity.Tuples;
 import dev.zeith.arity.consumers.*;
 import dev.zeith.arity.functions.*;
-import dev.zeith.libs.arity.consumers.*;
-import dev.zeith.libs.arity.functions.*;
 
 import java.util.stream.*;
 

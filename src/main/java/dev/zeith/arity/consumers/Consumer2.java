@@ -1,8 +1,8 @@
 package dev.zeith.arity.consumers;
 
 
-import java.util.function.BiConsumer;
 import java.util.Objects;
+import java.util.function.BiConsumer;
 
 @FunctionalInterface
 public interface Consumer2<A, B>

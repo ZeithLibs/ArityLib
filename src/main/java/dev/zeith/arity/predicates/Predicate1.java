@@ -1,8 +1,8 @@
 package dev.zeith.arity.predicates;
 
 
-import java.util.function.Predicate;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 @FunctionalInterface
 public interface Predicate1<A>

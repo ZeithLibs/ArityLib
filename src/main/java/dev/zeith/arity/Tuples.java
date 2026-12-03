@@ -1,7 +1,6 @@
 package dev.zeith.arity;
 
 import dev.zeith.arity.tuples.*;
-import dev.zeith.libs.arity.tuples.*;
 
 import java.util.*;
 import java.util.stream.Stream;

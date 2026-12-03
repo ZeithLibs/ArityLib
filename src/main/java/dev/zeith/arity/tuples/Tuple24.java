@@ -3,11 +3,8 @@ package dev.zeith.arity.tuples;
 import dev.zeith.arity.Tuples;
 import dev.zeith.arity.consumers.*;
 import dev.zeith.arity.functions.*;
-import dev.zeith.libs.arity.consumers.*;
-import dev.zeith.libs.arity.functions.*;
 
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.stream.*;
 
 public class Tuple24<A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X>
 		implements ITuple
