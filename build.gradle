@@ -3,8 +3,8 @@ plugins {
     id "com.vanniktech.maven.publish" version "0.37.0"
 }
 
-group = 'org.zeith.arity'
-description = ""
+group = 'dev.zeith.libs'
+description = "A Java utility library providing type-safe N-ary functional interfaces, tuples, composable properties, and functional programming utilities."
 
 subprojects {
     apply plugin: 'java'
@@ -57,12 +57,12 @@ mavenPublishing {
 
     signAllPublications()
 
-    coordinates(group, 'LzVM', version)
+    coordinates(group, 'ArityLib', version)
 
     pom {
-        name = 'LzVM'
-        description = 'Bare-bone runtime for LzVM expressions.'
-        url = 'https://github.com/ZeithLibs/LzVM'
+        name = 'ArityLib'
+        description = 'A Java utility library providing type-safe N-ary functional interfaces, tuples, composable properties, and functional programming utilities.'
+        url = 'https://github.com/ZeithLibs/ArityLib'
 
         licenses {
             license {
@@ -72,9 +72,9 @@ mavenPublishing {
         }
 
         scm {
-            connection = 'scm:git:git://github.com/ZeithLibs/LzVM.git'
-            developerConnection = 'scm:git:ssh://git@github.com/ZeithLibs/LzVM.git'
-            url = 'https://github.com/ZeithLibs/LzVM'
+            connection = 'scm:git:git://github.com/ZeithLibs/ArityLib.git'
+            developerConnection = 'scm:git:ssh://git@github.com/ZeithLibs/ArityLib.git'
+            url = 'https://github.com/ZeithLibs/ArityLib'
         }
 
         developers {
